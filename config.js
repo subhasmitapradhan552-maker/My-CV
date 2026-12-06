@@ -76,7 +76,7 @@ window.PORTFOLIO = {
   // Contact: leave "" to show the placeholder text
   contact: {
   email: "subhasmitapradhan552@gmail.com",
-  phone: "",            // e.g. "+91 XXXXXXXXXX", hidden if empty
+  
   location: "Bhubaneswar, Odisha, India",
   githubUrl: "https://github.com/subhasmitapradhan552-maker",
   linkedinUrl: "https://www.linkedin.com/in/subhasmita-pradhan-0921a9358",
