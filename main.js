@@ -111,32 +111,62 @@
     achList.appendChild(item);
   });
 
-  /* ---------- Contact ---------- */
+    /* ---------- Contact ---------- */
   var c = data.contact || {};
-  var contactList = $("#contactList");
-  function contactRow(icon, label, value, href, external) {
-    var li = el("li", "contact-row");
-    var body = value;
-    if (href) {
-      body = '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + value + "</a>";
-    } else {
-      body = '<span class="placeholder">' + value + "</span>";
+
+  if (c.email) {
+    $("#emailLink").textContent = c.email;
+    $("#emailLink").setAttribute("href", "mailto:" + c.email);
+    $("#rowEmail").hidden = false;
+  }
+  if (c.phone) {
+    $("#phoneLink").textContent = c.phone;
+    $("#phoneLink").setAttribute("href", "tel:" + c.phone.replace(/[^\d+]/g, ""));
+    $("#rowPhone").hidden = false;
+  }
+  if (c.location) {
+    $("#locationText").textContent = c.location;
+    $("#rowLocation").hidden = false;
+  }
+  [
+    ["#githubLink", c.githubUrl],
+    ["#linkedinLink", c.linkedinUrl],
+    ["#instagramLink", c.instagramUrl]
+  ].forEach(function (pair) {
+    if (pair[1]) {
+      var a = $(pair[0]);
+      a.setAttribute("href", pair[1]);
+      a.hidden = false;
     }
-    li.innerHTML = '<span class="contact-icon">' + icon + '</span><div><span class="contact-label">' + label + "</span>" + body + "</div>";
-    return li;
-  }
-  function logoLink(logo, href, label) {
-    if (!href) return logo;
-    return '<a class="logo-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '">' + logo + "</a>";
-  }
-  contactList.appendChild(contactRow(ICONS.mail, "Email", esc(c.email || "your-email@example.com"), c.email ? "mailto:" + c.email : "", false));
-  contactList.appendChild(contactRow(logoLink(LINKEDIN, c.linkedinUrl, "LinkedIn profile"), "LinkedIn", esc(c.linkedinUrl || "Your LinkedIn Profile URL"), c.linkedinUrl, true));
-  contactList.appendChild(contactRow(logoLink(GITHUB, c.githubUrl, "GitHub profile"), "GitHub", esc(c.githubUrl || "Your GitHub Profile URL"), c.githubUrl, true));
-  contactList.appendChild(contactRow(ICONS.pin, "Location", esc(c.location || "Bhubaneswar, Odisha, India"), "", false));
-  $$(".contact-row .placeholder").forEach(function (n) {
-    if (n.textContent === (c.location || "Bhubaneswar, Odisha, India")) n.className = "";
   });
 
+  var contactForm = $("#contactForm");
+  var formStatus = $("#formStatus");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nameInput = $("#cfName");
+      var emailInput = $("#cfEmail");
+      var msgInput = $("#cfMessage");
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var msg = msgInput.value.trim();
+
+      if (!name || !email || !msg || !emailInput.checkValidity()) {
+        formStatus.textContent = "Please fill in all fields with a valid email.";
+        return;
+      }
+      if (!c.email) {
+        formStatus.textContent = "Email is not configured.";
+        return;
+      }
+      var subject = encodeURIComponent("Portfolio message from " + name);
+      var body = encodeURIComponent(msg + "\n\n- " + name + " (" + email + ")");
+      window.location.href = "mailto:" + c.email + "?subject=" + subject + "&body=" + body;
+      formStatus.textContent = "Opening your email app...";
+    });
+  }
+  
   /* ---------- Mobile menu ---------- */
   var toggle = $("#menuToggle");
   var sidebar = $("#sidebar");
