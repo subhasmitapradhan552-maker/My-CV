@@ -9,10 +9,10 @@ window.PORTFOLIO = {
 
   // Education: update the placeholders with your real details
   education: [
-    { qualification: "Master of Computer Applications (MCA)", institution: "ITER,SOA University", year: "2026", score: "updated soon", icon: "cap" },
-    { qualification: "Bachelor of Computer Applications (BCA)", institution: "Trident Academy Of Creative Technology", year: "2026", score: "9.00", icon: "book" },
-    { qualification: "Higher Secondary (12th)", institution: "Jupiter Women's Science Higher Secondary School", year: "2022", score: "86%", icon: "school" },
-    { qualification: "Matriculation (10th)", institution: "Srimad Bhagwad Gita Vidya Mandir", year: "2020", score: "87%", icon: "school" }
+    { qualification: "Master of Computer Applications (MCA)", institution: "ITER,SOA University", year: "2026", icon: "cap" },
+    { qualification: "Bachelor of Computer Applications (BCA)", institution: "Trident Academy Of Creative Technology", year: "2026", icon: "book" },
+    { qualification: "Higher Secondary (12th)", institution: "Jupiter Women's Science Higher Secondary School", year: "2022", icon: "school" },
+    { qualification: "Matriculation (10th)", institution: "Srimad Bhagwad Gita Vidya Mandir", year: "2020", icon: "school" }
   ],
 
   // Skills (icon = devicon name, optional)
