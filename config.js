@@ -4,7 +4,7 @@
  */
 window.PORTFOLIO = {
   // Home section
-  cvPath: ".\Subhasmita_Pradhan(final_resume).pdf",       // put your PDF here
+  cvPath: "./Subhasmita_Pradhan(final_resume).pdf",       // put your PDF here
   photoPath: "profile.jpeg",       // replace with your photo, e.g. assets/images/profile.jpg
 
   // Education: update the placeholders with your real details
