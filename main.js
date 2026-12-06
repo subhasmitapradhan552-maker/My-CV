@@ -166,15 +166,34 @@
     });
   }
   
+  
+  
   /* ---------- Mobile menu ---------- */
   var toggle = $("#menuToggle");
+
   function setMenu(open) {
     document.body.classList.toggle("menu-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu"
+      );
+    }
   }
-  toggle.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setMenu(!document.body.classList.contains("menu-open"));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        setMenu(false);
+      }
+    });
+  }
 
   /* ---------- Smooth scroll + active link ---------- */
   var navLinks = $$(".nav-link");
