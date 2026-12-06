@@ -75,9 +75,11 @@ window.PORTFOLIO = {
 
   // Contact: leave "" to show the placeholder text
   contact: {
-    email: "subhasmitapradhan552@gmail.com",          // e.g. "name@example.com"
-    linkedinUrl: "https://www.linkedin.com/in/subhasmita-pradhan-0921a9358?utm_source=share_via&utm_content=profile&utm_medium=member_android",    // your LinkedIn profile URL
-    githubUrl: "https://github.com/subhasmitapradhan552-maker",      // your GitHub profile URL
-    location: "Bhubaneswar, Odisha, India"
-  }
+  email: "subhasmitapradhan552@gmail.com",
+  phone: "8658061617",            // e.g. "+91 XXXXXXXXXX", hidden if empty
+  location: "Bhubaneswar, Odisha, India",
+  githubUrl: "https://github.com/subhasmitapradhan552-maker",
+  linkedinUrl: "https://www.linkedin.com/in/subhasmita-pradhan-0921a9358",
+  instagramUrl: ""      // hidden if empty
+}
 };
