@@ -13,14 +13,12 @@
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="scrim" id="scrim"></div>
-
-  <aside class="sidebar" id="sidebar">
-    <h2 class="brand">MY PORTFOLIO</h2>
-    <nav aria-label="Primary">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="My Portfolio home">MY PORTFOLIO</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNavigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primaryNavigation" aria-label="Primary">
       <ul class="nav-list">
         <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
         <li><a href="#about" class="nav-link" data-section="about">About Me</a></li>
@@ -31,7 +29,7 @@
         <li><a href="#contact" class="nav-link" data-section="contact">Contact Me</a></li>
       </ul>
     </nav>
-  </aside>
+  </header>
 
   <main class="content">
     <!-- HOME -->
