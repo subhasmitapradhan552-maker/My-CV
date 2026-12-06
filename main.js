@@ -118,11 +118,7 @@
     $("#emailLink").setAttribute("href", "mailto:" + c.email);
     $("#rowEmail").hidden = false;
   }
-  if (c.phone) {
-    $("#phoneLink").textContent = c.phone;
-    $("#phoneLink").setAttribute("href", "tel:" + c.phone.replace(/[^\d+]/g, ""));
-    $("#rowPhone").hidden = false;
-  }
+  
   if (c.location) {
     $("#locationText").textContent = c.location;
     $("#rowLocation").hidden = false;
