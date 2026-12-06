@@ -51,7 +51,6 @@
       '<dl class="edu-meta">' +
       "<div><dt>Institution</dt><dd>" + esc(item.institution) + "</dd></div>" +
       "<div><dt>Passing Year</dt><dd>" + esc(item.year) + "</dd></div>" +
-      "<div><dt>Percentage / CGPA</dt><dd>" + esc(item.score) + "</dd></div>" +
       "</dl>";
     eduList.appendChild(card);
   });
@@ -169,15 +168,12 @@
   
   /* ---------- Mobile menu ---------- */
   var toggle = $("#menuToggle");
-  var sidebar = $("#sidebar");
-  var scrim = $("#scrim");
   function setMenu(open) {
     document.body.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   }
   toggle.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
-  scrim.addEventListener("click", function () { setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
   /* ---------- Smooth scroll + active link ---------- */
