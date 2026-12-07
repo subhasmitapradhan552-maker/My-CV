@@ -118,7 +118,11 @@
     $("#emailLink").setAttribute("href", "mailto:" + c.email);
     $("#rowEmail").hidden = false;
   }
-  
+  if (c.phone) {
+    $("#phoneLink").textContent = c.phone;
+    $("#phoneLink").setAttribute("href", "tel:" + c.phone.replace(/[^\d+]/g, ""));
+    $("#rowPhone").hidden = false;
+  }
   if (c.location) {
     $("#locationText").textContent = c.location;
     $("#rowLocation").hidden = false;
@@ -151,45 +155,49 @@
         formStatus.textContent = "Please fill in all fields with a valid email.";
         return;
       }
-      if (!c.email) {
-        formStatus.textContent = "Email is not configured.";
+      var emailjsConfig = data.emailjs || {};
+      if (!emailjsConfig.publicKey || !emailjsConfig.serviceId || !emailjsConfig.templateId) {
+        formStatus.textContent = "The contact form is not configured yet. Please try again later.";
         return;
       }
-      var subject = encodeURIComponent("Portfolio message from " + name);
-      var body = encodeURIComponent(msg + "\n\n- " + name + " (" + email + ")");
-      window.location.href = "mailto:" + c.email + "?subject=" + subject + "&body=" + body;
-      formStatus.textContent = "Opening your email app...";
+      if (!window.emailjs) {
+        formStatus.textContent = "The message service is unavailable. Please try again later.";
+        return;
+      }
+
+      var submitButton = $('button[type="submit"]', contactForm);
+      submitButton.disabled = true;
+      formStatus.textContent = "Sending your message...";
+
+      window.emailjs.sendForm(
+        emailjsConfig.serviceId,
+        emailjsConfig.templateId,
+        contactForm,
+        { publicKey: emailjsConfig.publicKey }
+      ).then(function () {
+        contactForm.reset();
+        formStatus.textContent = "Your message has been sent. Thank you!";
+      }, function (error) {
+        console.error("EmailJS send failed:", error);
+        var errorMessage = error && (error.text || error.message);
+        formStatus.textContent = errorMessage
+          ? "Your message could not be sent: " + errorMessage
+          : "Your message could not be sent. Please try again later.";
+      }).then(function () {
+        submitButton.disabled = false;
+      });
     });
   }
-  
-  
   
   /* ---------- Mobile menu ---------- */
   var toggle = $("#menuToggle");
-
   function setMenu(open) {
     document.body.classList.toggle("menu-open", open);
-
-    if (toggle) {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute(
-        "aria-label",
-        open ? "Close navigation menu" : "Open navigation menu"
-      );
-    }
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   }
-
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      setMenu(!document.body.classList.contains("menu-open"));
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        setMenu(false);
-      }
-    });
-  }
+  toggle.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
   /* ---------- Smooth scroll + active link ---------- */
   var navLinks = $$(".nav-link");
