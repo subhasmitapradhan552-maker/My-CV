@@ -249,8 +249,12 @@
         }
       });
     }, { threshold: 0.12 });
-    $$(".reveal").forEach(function (n, i) {
-      n.style.transitionDelay = (i % 4) * 70 + "ms";
+    /* Staggered reveal: delay by position among the reveal siblings of the same parent */
+    var staggerCount = new Map();
+    $$(".reveal").forEach(function (n) {
+      var index = staggerCount.get(n.parentNode) || 0;
+      staggerCount.set(n.parentNode, index + 1);
+      n.style.transitionDelay = Math.min(index, 5) * 90 + "ms";
       revealObserver.observe(n);
     });
   } else {
@@ -275,4 +279,33 @@
       });
     });
   }
+
+  /* ---------- Cursor spotlight on cards ---------- */
+  if (!reduceMotion && finePointer) {
+    $$(".edu-card, .skill-card, .project-card, .ach-card, .contact-info, .contact-form").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+      });
+    });
+  }
+
+  /* ---------- Scroll progress bar ---------- */
+  var progressBar = $("#scrollProgress");
+  var progressTicking = false;
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    progressTicking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!progressTicking) {
+      progressTicking = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
 })();
