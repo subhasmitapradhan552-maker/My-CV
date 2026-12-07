@@ -337,3 +337,175 @@ ul { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ==========================================
+   GLASSMORPHISM DESIGN ENHANCEMENT
+   Original UI preserved
+========================================== */
+
+/* Main Navigation */
+.topbar {
+    background: rgba(23, 28, 24, 0.72);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(230, 162, 60, 0.18);
+}
+
+/* All Main Cards */
+.edu-card,
+.skill-card,
+.project-card,
+.ach-card,
+.contact-info,
+.contact-form {
+    background: rgba(48, 56, 50, 0.68);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: rgba(244, 235, 221, 0.14);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Featured Achievement */
+.ach-card.featured {
+    background: rgba(36, 43, 37, 0.82);
+    border-color: rgba(230, 162, 60, 0.55);
+}
+
+/* Glass Form Fields */
+.contact-form input,
+.contact-form textarea {
+    background: rgba(23, 28, 24, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(244, 235, 221, 0.16);
+}
+
+/* Skill Tags and Project Badges */
+.tag,
+.badges li {
+    background: rgba(36, 43, 37, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Contact Icons and Social Buttons */
+.contact-icon,
+.social-link {
+    background: rgba(36, 43, 37, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Glass Hover Effects */
+.edu-card:hover,
+.skill-card.in:hover,
+.project-card:hover,
+.ach-card:hover,
+.contact-info:hover,
+.contact-form:hover {
+    border-color: rgba(230, 162, 60, 0.55);
+    box-shadow:
+        0 14px 38px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(230, 162, 60, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Footer Enhancement */
+.footer {
+    border-top-color: rgba(230, 162, 60, 0.2);
+}
+
+/* ==========================================
+   EXTRA EFFECTS
+   1. Animated gradient background
+   2. Scroll progress bar
+   3. Cursor spotlight on cards
+========================================== */
+
+/* 1. Animated gradient background (gives the glass something to blur) */
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.bg-glow span {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    will-change: transform;
+}
+.bg-glow span:nth-child(1) {
+    top: -25vmax; left: -20vmax;
+    background: radial-gradient(circle, rgba(230, 162, 60, 0.20) 0%, transparent 65%);
+    animation: drift-a 24s ease-in-out infinite alternate;
+}
+.bg-glow span:nth-child(2) {
+    bottom: -30vmax; right: -25vmax;
+    background: radial-gradient(circle, rgba(88, 128, 98, 0.26) 0%, transparent 65%);
+    animation: drift-b 30s ease-in-out infinite alternate;
+}
+.bg-glow span:nth-child(3) {
+    top: 30%; left: 35%;
+    width: 50vmax; height: 50vmax;
+    background: radial-gradient(circle, rgba(244, 235, 221, 0.07) 0%, transparent 65%);
+    animation: drift-c 36s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-16vmax, -12vmax) scale(1.2); } }
+@keyframes drift-c { to { transform: translate(-14vmax, 10vmax) scale(0.85); } }
+
+.content { position: relative; z-index: 1; }
+
+/* 2. Scroll progress bar */
+.scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 150;
+    background: linear-gradient(90deg, var(--accent), var(--text));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* 3. Cursor spotlight on cards */
+.skill-card,
+.project-card,
+.contact-info,
+.contact-form {
+    position: relative;
+}
+.edu-card::after,
+.skill-card::after,
+.project-card::after,
+.ach-card::after,
+.contact-info::after,
+.contact-form::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 162, 60, 0.14), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+}
+.edu-card:hover::after,
+.skill-card:hover::after,
+.project-card:hover::after,
+.ach-card:hover::after,
+.contact-info:hover::after,
+.contact-form:hover::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-glow span { animation: none; }
+    .scroll-progress { transition: none; }
+}
