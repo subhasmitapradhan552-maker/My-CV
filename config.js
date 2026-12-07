@@ -76,10 +76,18 @@ window.PORTFOLIO = {
   // Contact: leave "" to show the placeholder text
   contact: {
   email: "subhasmitapradhan552@gmail.com",
-  
+  phone: "8658061617",            // e.g. "+91 XXXXXXXXXX", hidden if empty
   location: "Bhubaneswar, Odisha, India",
   githubUrl: "https://github.com/subhasmitapradhan552-maker",
   linkedinUrl: "https://www.linkedin.com/in/subhasmita-pradhan-0921a9358",
   instagramUrl: ""      // hidden if empty
-}
+},
+
+  // EmailJS: add the IDs from your EmailJS account to enable direct form submissions.
+  // The email template should use {{from_name}}, {{reply_to}}, and {{message}}.
+  emailjs: {
+    publicKey: "rculW-aG5n-wYUMjr",
+    serviceId: "service_c5r7f0r",
+    templateId: "template_1vy5clv"
+  }
 };
